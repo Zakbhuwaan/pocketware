@@ -30,6 +30,21 @@ describe('wardrobe storage', () => {
     expect(after.lastWorn).toBeNull();
   });
 
+  it('counts wears, and undo takes the wear back', async () => {
+    const { id } = await add();
+    await markWorn(id); await markClean([id]); await markWorn(id);
+    expect((await db.items.get(id)).wearCount).toBe(2);
+    await undoWorn(id);
+    expect((await db.items.get(id)).wearCount).toBe(1);
+  });
+
+  it('keeps an optional back view and the shop details', async () => {
+    const it2 = await addItem({ name: 'Tee', category: 'T-shirt', media: blob, mediaType: 'image/jpeg', mediaBack: blob, mediaBackType: 'image/jpeg', shop: { brand: 'SNITCH', price: 1039, currency: 'INR' } });
+    const saved = await db.items.get(it2.id);
+    expect(saved.mediaBack).toBeTruthy();
+    expect(saved.shop.price).toBe(1039);
+  });
+
   it('laundry done empties the pile; mark clean only touches selected items', async () => {
     const a = await add(); const b = await add(); const c = await add();
     for (const x of [a, b, c]) await markWorn(x.id);
