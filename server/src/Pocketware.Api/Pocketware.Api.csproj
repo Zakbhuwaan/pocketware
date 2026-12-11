@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Pocketware.Api</RootNamespace>
+    <AssemblyName>Pocketware.Api</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Small footprint on the 1 GB micro VM: workstation GC, no background GC threads per core,
+         and let the runtime hand memory back to the OS when idle. -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="10.0.15" />
+    <PackageReference Include="OCI.DotNetSDK.Objectstorage" Version="154.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Pocketware.Api.Tests" />
+  </ItemGroup>
+
+</Project>

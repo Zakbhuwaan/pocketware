@@ -1,3 +1,18 @@
 node_modules
 dist
 .vercel
+bin/
+obj/
+*.db
+*.db-*
+.env
+
+# backend secrets / build output
+**/.env
+server/**/bin/
+server/**/obj/
+
+# Cloudflare local state and local secrets
+.wrangler/
+.dev.vars*
+.cloudflare.secrets

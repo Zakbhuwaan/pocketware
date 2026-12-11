@@ -1,0 +1,35 @@
+{
+  // pocketware on the Cloudflare Workers FREE plan: app (static assets) + API in one Worker.
+  // Free-plan products only (Workers, static assets, D1, KV). No R2: it needs a card and bills past its free tier.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pocketware",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/v1/*", "/admin/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "pocketware", "database_id": "b5cc986b-b7e5-4d4f-a25c-403eb464f90c" }
+  ],
+  "kv_namespaces": [
+    { "binding": "PHOTOS", "id": "7fba888489e346b09e77a015f17bbfb6" }
+  ],
+  "observability": { "enabled": true },
+  "vars": {
+    "LIMIT_AI_USD_MONTH": "10",
+    "LIMIT_STORAGE_MB": "900",
+    "LIMIT_KV_WRITES_DAY": "900",
+    "LIMIT_KV_DELETES_DAY": "900",
+    "LIMIT_MAX_PHOTO_MB": "3",
+    // Google credits (4 x $10 Developer Program grants, expiry month start, conservative). AI stops at
+    // credits - margin, so real money is never used. Spend before the ledger started is counted too.
+    "CREDIT_GRANTS": "[{\"usd\":10,\"expires\":\"2027-05-01\"},{\"usd\":10,\"expires\":\"2027-06-01\"},{\"usd\":10,\"expires\":\"2027-07-01\"},{\"usd\":10,\"expires\":\"2027-07-01\"}]",
+    "CREDIT_SINCE": "2026-12-06",
+    "CREDIT_USED_BEFORE_USD": "0.5",
+    "CREDIT_MARGIN_USD": "2"
+  }
+  // Secrets (never in this file): API_KEY, ADMIN_TOKEN, GEMINI_API_KEY, optional ALERT_WEBHOOK_URL.
+  //   npx wrangler secret put GEMINI_API_KEY      (locally: .dev.vars, git-ignored)
+}

@@ -1,0 +1,15 @@
+# /etc/caddy/Caddyfile. Caddy gets a free HTTPS certificate automatically.
+# Replace the hostname with your own (a free DuckDNS or Cloudflare subdomain pointed at the VM works).
+api.pocketware.example.com {
+	encode zstd gzip
+	# The API takes small JSON, except the item pipeline, which receives one resized photo (~250 KB).
+	@analyze path /v1/items/analyze
+	request_body @analyze {
+		max_size 4MB
+	}
+	@rest not path /v1/items/analyze
+	request_body @rest {
+		max_size 16KB
+	}
+	reverse_proxy 127.0.0.1:5080
+}
